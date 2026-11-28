@@ -13,7 +13,7 @@ const SH_SKIN: C3 = [0.96, 0.86, 0.84]; // measured shadow/lit ratio on skin hea
 const SH_CLOTH: C3 = [0.64, 0.66, 0.74]; // torsos: lit side -> far side ~0.65
 const SH_FELT: C3 = [0.62, 0.62, 0.7];
 
-export type Build = "adult" | "stout" | "kid";
+export type Build = "adult" | "stout" | "kid" | "witness";
 export type Outfit = {
   jacket: string; pants: string; boots: string; hat?: string | null; belt?: string | null; buttons?: string; rifle?: boolean;
   sash?: string; sword?: boolean; moustache?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
@@ -53,6 +53,9 @@ const curve = (a: P2, k: P2, b: P2, n = 10): P2[] => {
 export const RIFLEMAN: Outfit = { jacket: "#357650", pants: "#3d4440", boots: INK, hat: "shako", belt: "#f1efe6", buttons: "#d9dde0", rifle: true };
 export const OFFICER: Outfit = { ...RIFLEMAN, hat: "shako_tall", buttons: "#e8c45a", sash: "#c0353a", sword: true, moustache: "#4a3020", rifle: false, belt: null, build: "stout" };
 export const KID: Outfit = { jacket: "#f08a2c", pants: "#3b5b9a", boots: "#f4f1ea", hat: "cap", cap: "#e2453c", build: "kid" };
+/** The channel's recurring silent Witness (IDENTITY.md section 3): orange work vest, flat cap, yellow notebook.
+ *  Same costume in every Short, whatever the period of the story. Slightly shorter than adults (~3 head-heights). */
+export const WITNESS: Outfit = { jacket: "#e8692a", pants: "#2b3a55", boots: "#3a2a22", hat: "cap", cap: "#4a4f5c", buttons: "#f4e9d2", build: "witness" };
 export const PARENT: Outfit = { jacket: "#7b5ac9", pants: "#3b3f52", boots: "#5a3b2a", hat: "hair", hair: "#5a3b2a" };
 export const SKINS = [SKIN, "#f5c9a0", "#ecd0b6", "#c99067"];
 
@@ -227,7 +230,7 @@ const DEF_LIGHT = rad(-120);
 
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
-  | "pained" | "smile" | "smile_closed" | "lick";
+  | "pained" | "smile" | "smile_closed" | "lick" | "doubt" | "sigh" | "glance";
 type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
@@ -246,6 +249,10 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   smile: { eye: ["dot", "dot"], brow: [0, -1], mouth: "smirk" },
   smile_closed: { eye: ["happy", "happy"], brow: [0, -1], mouth: "smile" },
   lick: { eye: ["dot", "dot"], brow: [0, -1], mouth: "lick" },
+  // Witness reactions
+  doubt: { eye: ["slit", "small"], brow: [6, -5], mouth: "smirk" },
+  glance: { eye: ["dot", "dot"], brow: [3, -1], mouth: "dash" },
+  sigh: { eye: ["dash", "dash"], brow: [-2, 3], mouth: "o" },
 };
 const halfLid = (k: EyeK): EyeK => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
 const eyeKind = (k: EyeK, lid: number): EyeK =>
@@ -424,12 +431,13 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
 // ---------------- bodies ----------------
 export type Arms = [P2[], P2[]];
 /** held prop; for the hammer the number is the strike 0 (raised) .. 1 (struck) */
-export type Prop = null | "icecream" | "shako" | ["hammer", number];
+export type Prop = null | "icecream" | "shako" | "notebook" | "notebookOpen" | ["hammer", number];
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
   stout: { a: 118, torso: 1.15, legs: 1.32, tw: 0.92 },
   kid: { a: 112, torso: 0.85, legs: 1.0, tw: 0.72 },
+  witness: { a: 118, torso: 0.95, legs: 1.08, tw: 0.8 },
 };
 
 export type FrontOpts = {
@@ -520,7 +528,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     } else if (wave !== undefined) {
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.1 * T.a + 10 * u + 3 * u * wave, S[1] - 0.22 * HH], [tcx + 1.18 * T.a + 16 * u + 12 * u * wave, S[1] - 0.6 * HH]], front: false });
-    } else if (prop === "icecream") {
+    } else if (prop === "icecream" || prop === "notebook" || prop === "notebookOpen") {
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.05 * T.a + 4 * u, S[1] + 0.45 * HH], [tcx + 0.5 * T.a, S[1] + 0.4 * HH]], front: true });
     } else if (Array.isArray(prop)) {
@@ -560,6 +568,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         p.poly([[xc - 3.5 * u, yc - 3.5 * u], [xc + 3.5 * u, yc - 3.5 * u], [xc + 3.5 * u, yc + 3.5 * u], [xc - 3.5 * u, yc + 3.5 * u]], "#d9dde0", 1.5 * u);
       }
       if (o.sash) p.band([[tcx - 1.3 * T.a, torsoBot - 0.32 * HH], [tcx + 1.3 * T.a, torsoBot - 0.32 * HH]], o.sash, 0.13 * HH, 1.8 * u);
+      if (o.build === "witness") for (const yy of [0.42, 0.24]) // reflective work-vest stripes
+        p.band([[tcx - 1.3 * T.a, torsoBot - yy * HH], [tcx + 1.3 * T.a, torsoBot - yy * HH]], "#e9e4d6", 0.05 * HH, 1.4 * u);
       for (let i = 0; i < 4; i++) {
         const y = chin + 0.12 * HH + i * 0.2 * HH;
         if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
@@ -576,6 +586,17 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     if (prop === "icecream") {
       p.poly([[hx - 8 * u, hy - 12 * u], [hx + 8 * u, hy - 12 * u], [hx, hy + 7 * u]], "#e0a35a", 1.8 * u);
       p.ell(hx, hy - 19 * u, 11 * u, 10 * u, "#f7c6d9", 2.2 * u);
+      p.dot(hx, hy, 5.5 * u);
+    } else if (prop === "notebook") { // closed yellow notebook with an elastic band
+      p.poly([[hx - 14 * u, hy - 36 * u], [hx + 14 * u, hy - 36 * u], [hx + 14 * u, hy + 2 * u], [hx - 14 * u, hy + 2 * u]], "#f2c230", 2.2 * u);
+      p.stroke([[hx + 8 * u, hy - 36 * u], [hx + 8 * u, hy + 2 * u]], 1.6 * u);
+      p.dot(hx, hy, 5.5 * u);
+    } else if (prop === "notebookOpen") { // open notebook: cream pages, blue plan sketch
+      const oy = hy - 14 * u; // pages sit above the hand, which holds the spine from below
+      p.poly([[hx - 30 * u, oy - 24 * u], [hx, oy - 20 * u], [hx, oy + 14 * u], [hx - 30 * u, oy + 10 * u]], "#f4e9d2", 2 * u);
+      p.poly([[hx, oy - 20 * u], [hx + 30 * u, oy - 24 * u], [hx + 30 * u, oy + 10 * u], [hx, oy + 14 * u]], "#f4e9d2", 2 * u);
+      for (let k = 0; k < 3; k++) p.stroke([[hx - 26 * u, oy - 14 * u + k * 8 * u], [hx - 5 * u, oy - 11 * u + k * 8 * u]], 1.2 * u, "#2b4c7e");
+      p.stroke([[hx + 5 * u, oy + 4 * u], [hx + 14 * u, oy - 12 * u], [hx + 25 * u, oy + 2 * u]], 1.6 * u, "#2b4c7e");
       p.dot(hx, hy, 5.5 * u);
     } else if (Array.isArray(prop)) {
       const ang = rad(-70 + 105 * clamp(prop[1], 0, 1));
@@ -707,6 +728,8 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   p.clip(tp, () => {
     if (o.belt) p.band([[tcx - 0.65 * T.a, chin - 0.05 * HH], [tcx + 0.75 * T.a, torsoBot - 0.1 * HH]], o.belt!, 5.5 * u, 1.8 * u);
     if (o.sash) p.band([[tcx - 1.3 * T.a, torsoBot - 0.32 * HH], [tcx + 1.3 * T.a, torsoBot - 0.32 * HH]], o.sash, 0.13 * HH, 1.8 * u);
+    if (o.build === "witness") for (const yy of [0.42, 0.24]) // reflective work-vest stripes
+      p.band([[tcx - 1.3 * T.a, torsoBot - yy * HH], [tcx + 1.3 * T.a, torsoBot - yy * HH]], "#e9e4d6", 0.05 * HH, 1.4 * u);
     if (!o.dress) for (let i = 0; i < 3; i++) { const y = chin + 0.16 * HH + i * 0.24 * HH; p.dot(tcx + 0.8 * T.a, y, 3 * u, INK); p.dot(tcx + 0.8 * T.a, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7)); }
   });
   p.inkRing(tp, ow, thick);
