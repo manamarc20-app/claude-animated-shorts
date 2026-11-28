@@ -6,6 +6,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { D0 } from "./story";
 import { brick, rng, ctex, rep, facadeHD, roofHD, stoneHD } from "./paint";
 import { twoTone } from "./shade";
+import { BRAND_STYLES, BRAND_GREENS, BRAND_LEAF, BRAND_HILLS, BRAND_BANNERS, BRAND_3D } from "./brand";
 
 export type Kit = Record<string, THREE.Object3D>;
 export const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
@@ -30,7 +31,7 @@ export const lam = (key: string, make: () => THREE.MeshLambertMaterialParameters
 };
 const lamOf = new Map<string, THREE.MeshLambertMaterial>();
 // the nature kit ships a teal palette; our valley wants storybook greens and browns
-const GREENS = ["#62ae4c", "#56a447", "#72b853"];
+const GREENS = BRAND_GREENS;
 const RECOLOR: Record<string, string> = { grass: "#6aab4f", leafsDark: "#4a9142", woodBark: "#8a5a3c", woodInner: "#e8cfa4", wood: "#a8724a",
   woodDark: "#7a4f33", dirt: "#8a6a4a", stone: "#b7b4ad" };
 /** Kenney GLB materials -> Lambert, so the whole world shares one lighting model */
@@ -263,7 +264,7 @@ const VEG: Record<string, VegKind> = {
   tree_oak: "round", tree_default: "round", tree_detailed: "round", tree_fat: "fat", "tree-high-round": "tall", tree: "tall",
   tree_cone: "cone", plant_bushLarge: "bush", plant_bushDetailed: "bush", plant_bush: "bush", hedge: "hedge",
 };
-const LEAF = ["#5aa83c", "#4c9a37", "#69b545", "#55a243", "#3f8f3c"];
+const LEAF = BRAND_LEAF;
 /** canopy paint (equal px per metre on a unit sphere: 256 around x 128 pole to pole): light crown, darker belly,
  *  soft leaf-clump dabs (kept low contrast: the two-tone sun term does the main modelling) */
 const leafTex = (i: number) => ctex("leafHD" + i, 256, 128, (g, r) => {
@@ -369,7 +370,7 @@ const addVeg = (b: Batch, k: VegKind, x: number, y: number, z: number, h: number
 // The Kenney banner is one flat face of the saturated colour atlas: in golden light it kept a uniform, hot red and
 // read as pasted on. Ours is a hanging cloth with real folds (smooth normals, so the two-tone light rolls across
 // them), a swallow-tail hem, a muted crimson (sat ~-25 %) with an ochre border and a diamond like the tower flags.
-const BANNER_COL: Record<string, string> = { "banner-red": "#b8553a", "banner-green": "#4f8a5a" }; // warm red: no purple in shade
+const BANNER_COL: Record<string, string> = BRAND_BANNERS; // warm red: no purple in shade
 const FOLD = 0.27, CLOTH_W = 1.1, CLOTH_H = 2.6; // fold period across the cloth, cloth size (m)
 const bannerTex = (col: string) => ctex("bannerHD" + col, 256, 700, (g) => {
   const W = 256, H = 700, base = new THREE.Color(col);
@@ -476,17 +477,9 @@ type Style = { wall: string; shutter: string; roof: string; timber?: boolean; br
 // lavender: the two-tone shade multiplies by a blue-violet, so a near-neutral albedo turns lilac on every shaded face)
 // round 3: saturation -35 % on every wall (neutral warm grey / beige; the salmon became a warm greige)
 // round 4: the pale greiges still read lavender-grey in shade -> a muted brick / cream / ochre / terracotta spread
-const STYLES: Style[] = [
-  { wall: "#ecdab2", shutter: "#3f6fb5", roof: "#d27a62" },              // cream
-  { wall: "#d8a95f", shutter: "#2f6a43", roof: "#b8644f" },              // ochre
-  { wall: "#c47a5c", shutter: "#2f5f6a", roof: "#8f97a8" },              // muted brick-red plaster
-  { wall: "#efdcb8", shutter: "#2f5f6a", roof: "#c9775a", timber: true }, // cream timber frame
-  { wall: "#ddbd78", shutter: "#5a3b2a", roof: "#d27a62" },              // straw ochre
-  { wall: "#cc9a6c", shutter: "#3f6fb5", roof: "#8e7aa0" },              // terracotta sand
-  { wall: "#e2c49a", shutter: "#8c3b4a", roof: "#c9775a" },              // warm sandstone
-  { wall: "#e3d2b8", shutter: "#2f6a43", roof: "#8f97a8", brick: true },
-];
-const roofMat = (col: string) => lam("roof" + col, () => ({ map: roofHD(col, col === "#8f97a8"), side: THREE.DoubleSide }));
+// Original bridge styles replaced by the channel brand styles (brand.ts).
+const STYLES: Style[] = BRAND_STYLES;
+const roofMat = (col: string) => lam("roof" + col, () => ({ map: roofHD(col, col === "#8f97a8" || col === BRAND_3D.roofSlate), side: THREE.DoubleSide }));
 
 /** gabled house: front facade (local +z) at width w, depth d, wall height h, ridge along local x (left out if it blocks a shot) */
 export const house = (b: Batch, x: number, z: number, yaw: number, w: number, d: number, h: number, si: number, y = D0) => {
@@ -652,7 +645,7 @@ export const buildTown = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []) => {
   house(b, -80, 100, Math.PI, 16, 10, 9.8, 7);
   // hills around the valley
   const hill = new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2);
-  const hm = [lam("hillA", () => ({ color: "#78b257" })), lam("hillB", () => ({ color: "#6aa24e" })), lam("hillC", () => ({ color: "#8bbf63" }))];
+  const hm = [lam("hillA", () => ({ color: BRAND_HILLS[0] })), lam("hillB", () => ({ color: BRAND_HILLS[1] })), lam("hillC", () => ({ color: BRAND_HILLS[2] }))];
   ([[-360, 250, 190, 52, 120], [140, 380, 240, 64, 140], [430, 150, 170, 48, 130], [-440, -130, 190, 44, 150], [-90, -390, 250, 58, 140],
     [320, -330, 210, 54, 130], [520, -60, 160, 40, 120], [-560, 60, 200, 46, 140]] as const).forEach(([x, z, sx, sy, sz], i) =>
     b.add(hill, hm[i % 3], new THREE.Matrix4().compose(V(x, D0 - 2, z), new THREE.Quaternion(), V(sx, sy, sz))));

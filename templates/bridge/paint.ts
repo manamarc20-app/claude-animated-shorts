@@ -38,12 +38,12 @@ export const jit = (r: () => number, hex: string, dv = 0.1, dh = 5, ds = 0.15) =
 };
 
 export const grass = () => ctex("grass", 512, 512, (g, r) => {
-  g.fillStyle = "#79b950"; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = "#7fa95e"; g.fillRect(0, 0, 512, 512); // brand: sage-leaning grass
   for (let i = 0; i < 70; i++) { g.fillStyle = pick(r, ["rgba(96,160,60,.35)", "rgba(140,205,95,.3)"]); g.beginPath(); g.ellipse(r() * 512, r() * 512, 30 + r() * 60, 18 + r() * 30, r() * 3, 0, 7); g.fill(); }
   g.lineCap = "round";
   for (let i = 0; i < 2600; i++) {
     const x = r() * 512, y = r() * 512, l = 5 + r() * 8;
-    g.strokeStyle = pick(r, ["#5f9c3d", "#8fcc5f", "#6aa844", "#9ad46a"]); g.lineWidth = 2;
+    g.strokeStyle = pick(r, ["#678f4a", "#94bb70", "#71984f", "#9fc27a"]); g.lineWidth = 2;
     g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 4, y - l); g.stroke();
   }
   for (let i = 0; i < 30; i++) { g.fillStyle = pick(r, ["#fff7d0", "#ffe066", "#ffb3c8"]); g.beginPath(); g.arc(r() * 512, r() * 512, 3, 0, 7); g.fill(); }
