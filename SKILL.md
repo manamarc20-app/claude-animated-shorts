@@ -1,7 +1,11 @@
 ---
 name: cartoon-3d-short
-description: Make a ~55-70 s vertical cartoon story short in the "2D characters in a colourful 3D world" style (flat bean-head cartoon cards with ink outlines, painted 3D town/world with black ink lines, saturated sky, depth-of-field backgrounds, gliding cameras, voice narration, synthesized SFX + march-style music), rendered with three.js inside Remotion. Proven on "The Bridge That Fell for a Song" (2026-10-31). Use when the user asks for another video "like the bridge video", "like the soldiers/bridge short", "in that cartoon 3D style", a history/science story short with cartoon characters in 3D, or says "use the cartoon short skill".
+description: Make a vertical cartoon Short about an absurd TRUE story, in the "2D characters in a 3D world" style, rendered with three.js inside Remotion. Uses the channel identity in IDENTITY.md (recurring silent Witness character, orange brand accent, "Case #NNN" title formula, closing "notebook" beat that shows the real cause). Use when the user asks for a new Short, a new case, a new story for the channel, or says "use the cartoon short skill".
 ---
+
+# FIRST: read IDENTITY.md
+
+Before any other step, read `IDENTITY.md` in this folder. It defines what makes this channel different from other channels that use the same engine: the Witness character, the "notebook" closing beat, the brand palette, the title formula, the voice rules and the anti-template checklist. If anything in this file contradicts IDENTITY.md, IDENTITY.md wins.
 
 # Cartoon 3D story short (three.js + Remotion)
 
@@ -10,26 +14,29 @@ Proven example: **The Bridge That Fell for a Song**. It is an original 67 s shor
 - Script, voice and sound: `~/bridge-short/`.
 - Style research: `references/`.
 
-The style reference is a channel studied privately (`references/`: STYLE_BIBLE.md, reports/*.md, frames/).
-- Those videos are private study material. Never upload, publish or send them.
-- Never copy their scripts, characters or shots. Story, characters and voice are always OUR OWN.
-- Never say the channel's name in a voice-over or description.
+The technical look comes from a style study of existing Shorts (`references/`: STYLE_BIBLE.md, reports/*.md, frames/). It is a starting point for the engine, not for the content.
+- Those reference videos and frames are study material. Never upload, publish or send them.
+- Never copy any channel's scripts, characters, titles or shots. Story, characters and voice are always OUR OWN.
+- Never say another channel's name in a voice-over or description.
+- Other channels use similar engines and presets. Our difference is the identity in IDENTITY.md, so apply it on every Short.
 
-User rules that apply:
-- No captions or labels in the video.
-- English only.
-- Voice: one steady tone.
-- Jokes are researched real facts.
+Rules that apply (defaults, the user can change them):
+- English only (voice, on-screen text).
+- Captions: none by default. Open question in IDENTITY.md, test in A/B.
+- Voice: one steady deadpan tone, the same on every Short. Never the default TTS voice.
+- Jokes come from researched real facts. Every story is true and has at least 2 sources.
 - Standard mix: music +3 dB, SFX -6 dB, voice unchanged.
 - Final export 2K vertical: 1440x2560, `--scale 1.3333`.
-- Opus max verifies every check.
+- Every check (stills, QA) is verified by a separate agent that did not produce the work.
 - Save after every step.
 - "Just do it" once the script is approved.
 
 ## Pipeline
-1. **Topic and facts.** Pick one surprising true story with a physical cause and effect (it should be visual), plus a simple everyday analogy that explains it.
-   - Write the facts with their source at the top of `SCRIPT.md`.
-2. **Script** (~3.7 words/s, 55-70 s). Beat formula from the bridge short:
+1. **Topic and facts.** Pick one absurd TRUE story that is visual, with a clear cause (physical, human or legal), plus a simple everyday analogy that explains it.
+   - Write the facts with at least 2 sources at the top of `SCRIPT.md`.
+   - Search YouTube for the story first. If another channel in this style already told it, pick another story.
+   - Give it a case number and a title with the formula from IDENTITY.md (`Case #NNN: The [Person] Who [Absurd Thing]`).
+2. **Script** (~3.7 words/s; target length decided by the duration test in IDENTITY.md, 35-70 s). Beat formula from the bridge short:
    - **Hook:** the absurd fact in one line ("Seventy-four soldiers knocked down an iron bridge just by walking across it.").
    - **Setting:** year, place, pride.
    - **Action:** escalation over three or four beats, each a little bigger.
@@ -38,7 +45,9 @@ User rules that apply:
    - **Explanation:** one physics idea through an everyday analogy (the kid on a swing).
    - **Consequence:** the rule it created.
    - **Callback twist:** the ending.
+   - **The notebook beat (every Short):** the last 5-8 s. The Witness opens his notebook, a hand-drawn technical diagram shows the real cause, the voice gives one explanation line, he ticks it off and looks at the camera. Details in IDENTITY.md. The explanation and consequence beats above are delivered inside this beat.
    - Never describe on screen what the viewer already sees.
+   - The Witness never speaks and never appears in the voice-over text. He only reacts.
 3. **Voice.** Record or generate `voice.wav`, then make its word timings `words.json` (any speech-to-text with word times).
    - Put them in the project folder, e.g. `~/bridge-short/voice/`.
    - Hand-fix the word timings. Everything is timed to words.json.
@@ -52,12 +61,14 @@ User rules that apply:
    - `FOREGROUND`: near framing props.
    - Every visual reaction lands 0-3 frames before its word.
 5. **World.**
+   - **Brand palette first** (IDENTITY.md section 4): the values quoted below (ochre houses, brick, terracotta) come from the original bridge short. For this channel, build with the brand palette (cream, sage, plan blue, shadows toward blue) and put the brand orange on at least one object in every shot. Choose a different set and a different light preset than the previous Short. Validate on stills before locking the values.
    - `lights.ts`: LIGHTS plus the LOOK sky/river/cloud palette per light.
    - `shade.ts`: two-tone shading and `untone()`.
    - `build.ts`: town, houses and Kenney CC0 kit props, recoloured, with sight-line culling of anything blocking a camera.
    - `paint.ts`: HD Canvas2D painted textures with seams painted in as dark tints.
    - `world.ts`: sky shader, fog = horizon colour, river, per-frame posing, sun frozen per shot and camera-relative.
 6. **Characters.**
+   - **The Witness** (IDENTITY.md section 3): add him to `cast.ts` as a recurring role and give him the reaction faces in `toon.ts` (doubt, shock, side-glance to camera, sigh, writing in the notebook). Same costume on every Short. He appears in at least 3 shots, never centre-frame during the main action.
    - `toon.ts`: the Canvas2D `Pen` drawing API, 600x1000 design canvas, soles at y = 975, bean heads, stick limbs, plum variable-width outline, face library.
    - `cast.ts`: camera-facing billboards, crowds, effect cards, blinks, walk cycles. All billboards go on the `NOINK` layer.
    - `cardshade.ts`: cards lit by the scene light, no emissive.
@@ -77,7 +88,8 @@ User rules that apply:
     - Mux with `-map 0:v:0 -map 1:a:0` (Remotion writes a silent audio track).
     - QA: `python scripts/short_qa.py final.mp4 out/<name>/qa shots.json` checks every frame for black, white, frozen and pop frames, plus loudness and sheets.
     - Fix anything it finds, then run a deep Opus audit.
-11. **Deliver.** SendUserFile the final mp4, update memory, write notes.
+11. **Anti-template check.** Run the checklist in IDENTITY.md section 7 (new set, new light, Witness in 3 shots, notebook beat, orange in every shot, sources noted, title formula, watch it with the 4 previous Shorts). Fix anything that fails before delivery.
+12. **Deliver.** SendUserFile the final mp4, the title, the description with its sources, and archive the work folder (script, research, sources, project files).
 
 ## Final look values (bridge after 4 verifier rounds; all in `templates/bridge/`)
 Start every new short from `templates/bridge/` (copy to `src/videos/<name>/`): the look lives in these values, the

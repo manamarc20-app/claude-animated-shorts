@@ -29,5 +29,8 @@ Claude then follows `SKILL.md`: topic and facts, then script, then voice, then t
 - Set `REMOTION_TMP` to a folder on a big drive. Every Remotion bundle copies `public/` (~1.3 GB) into the temp folder.
 - Story, characters and voice should always be your own. Use the references for the look, not the content.
 
+## Fork personnalisé
+Ce fork ajoute une identité de chaîne par-dessus le moteur d'origine. Lis `IDENTITY.md` avant tout : il décrit le personnage récurrent (le Témoin), le beat final « Le carnet », la palette de marque, la formule de titre et la checklist anti-template. `SKILL.md` renvoie vers ce fichier à chaque étape concernée.
+
 ## License
 The code and docs are MIT (see `LICENSE`). The reference frames are included for style study only.
