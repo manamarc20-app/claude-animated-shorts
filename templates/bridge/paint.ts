@@ -94,7 +94,7 @@ export const beam = () => ctex("beam", 256, 256, (g, r) => {
 });
 
 export const water = () => ctex("water", 512, 512, (g, r) => {
-  const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, "#3d92da"); gr.addColorStop(0.5, "#3487d0"); gr.addColorStop(1, "#3d92da");
+  const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, "#3f78ad"); gr.addColorStop(0.5, "#386fa3"); gr.addColorStop(1, "#3f78ad"); // brand: toward plan blue
   g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
   g.lineCap = "round";
   for (let i = 0; i < 90; i++) {
@@ -272,7 +272,7 @@ export const planksHD = () => ctex("planksHD", 2048, 2048, (g, r) => {
   // #e28c29, #ffab49). MAT round 3: the merged grade lifts deck chroma ~x1.4 and hue ~+10 deg (the #eaa45a set landed
   // as lemon #f1b333, C* 70, h 80), so these are ochre / tan albedos (Lab L 61-69, C* 31-35, h 64-70): on screen
   // ochre wood about C* 45, h 72-78
-  const fills = ["#c99669", "#c18e64", "#d19f6e", "#bb8961", "#c69466", "#c79b6f"];
+  const fills = ["#a98463", "#a07c5c", "#b08b69", "#9b7757", "#a7825f", "#ab8866"]; // brand: browner wood so orange stays an accent
   for (let i = 0; i < 8; i++) {
     const y = i * B;
     g.save(); g.beginPath(); g.rect(0, y, S, B); g.clip();
@@ -347,10 +347,11 @@ export const beamHD = () => ctex("beamHD", 1024, 512, (g, r) => {
  *  greys rendered lavender on every shaded tower / quay face; warm sandstone / cream albedos stay warm in shade. */
 // MAT round 3: saturation -35 % (HSL) on every stone palette -> neutral warm grey / beige, not cream-pink
 const STONE_PAL: Record<string, { cols: string[]; mortar: string }> = {
-  stoneHD: { cols: ["#d6c4a8", "#cbb89c", "#decfb5", "#c2ae91", "#d0bea2"], mortar: "#a08e76" },
-  towerHD: { cols: ["#d6c4a8", "#cbb89c", "#decfb5", "#c2ae91", "#d0bea2"], mortar: "#a08e76" },
+  // brand pass: warmer sand (the beige still read grey-lilac in shade on the bridge towers)
+  stoneHD: { cols: ["#dcc39a", "#d1b78e", "#e3cda7", "#c8ad84", "#d6bd95"], mortar: "#9e8866" },
+  towerHD: { cols: ["#dcc39a", "#d1b78e", "#e3cda7", "#c8ad84", "#d6bd95"], mortar: "#9e8866" },
   tstoneHD: { cols: ["#e2d5bc", "#d7c8ac", "#e9dec9", "#ccbca1"], mortar: "#a69881" },
-  wallHD: { cols: ["#c3b198", "#b8a68b", "#cdbda3", "#af9c83", "#beac94"], mortar: "#887762" },
+  wallHD: { cols: ["#c9b08a", "#bea580", "#d2ba94", "#b49a75", "#c4ab86"], mortar: "#86704f" },
   copeHD: { cols: ["#e5d9c1", "#dbcdb5", "#ebe1ce", "#d3c4ac"], mortar: "#a99982" },
 };
 /** keys painted on a 2048 canvas shown at repeat 0.5: same block size and texel density, half as many repeats */

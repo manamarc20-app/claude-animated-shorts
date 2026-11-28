@@ -46,7 +46,7 @@ export const LOOK: Record<"day" | "golden", WorldLook> = {
   day: {
     // depth.md 2.2: horizon #9fb6e6 just above the skyline, upper sky #5e93d9 at ~20 deg (grade: frame top #5997e2)
     sky: { c: ["#c4d6ea", "#a6c2e4", "#7aa2d6", "#5e8bc9", "#4574b8"], e: [0, 3, 8, 16, 40] }, // brand: softer, a bit closer to the plan blue
-    water: { near: "#22a7b6", mid: "#167fb2", far: "#1a5596", crest: "#7ddfe8", trough: "#0e4a80", glint: "#ffffff", shade: [0.5, 0.56, 0.72] },
+    water: { near: "#3a86a8", mid: "#2f6a99", far: "#2b4c7e", crest: "#a4cde0", trough: "#1f3d66", glint: "#ffffff", shade: [0.5, 0.56, 0.72] }, // brand: plan blue, less turquoise
     cloud: { lit: "#fbf8f1", mid: "#e1e5f3", shade: "#c3cbe9" },
     bounce: [0, 0, 0],
     sat: 1.02,
