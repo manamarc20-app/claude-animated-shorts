@@ -2,7 +2,7 @@ import json, re, numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 k = Kokoro("kokoro-v1.0.onnx", "voices-v1.0.bin")
 STYLE = k.get_voice_style("am_onyx")*.6 + k.get_voice_style("bm_fable")*.4
-SPEED = 0.95
+SPEED = 1.08
 # (sentence, pause after in seconds). Longer pauses between beats.
 LINES = [
  ("This island moved every night for eight days.", .25), ("Nobody noticed.", .6),
@@ -32,7 +32,8 @@ for text, pause in LINES:
     for w, n in zip(toks, w8):
         ws = s0 + (s1-s0)*acc/tot; acc += n; we = s0 + (s1-s0)*acc/tot
         words.append({"w": w, "s": round(ws, 3), "e": round(we - 0.02, 3)})
-    out.append(a); out.append(np.zeros(int(pause*SR), np.float32)); t += len(a)/SR + pause
+    out.append(a); pause *= 0.75  # tighter pacing
+    out.append(np.zeros(int(pause*SR), np.float32)); t += len(a)/SR + pause
 audio = np.concatenate(out)
 sf.write("voice.wav", audio, SR)
 json.dump(words, open("words.json", "w"), indent=1)
