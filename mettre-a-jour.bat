@@ -1,6 +1,6 @@
 @echo off
 REM Met a jour le skill depuis GitHub et copie les fichiers dans le projet Remotion "shorts".
-REM A placer et lancer depuis le dossier claude-animated-shorts (double-clic).
+REM A lancer depuis le dossier claude-animated-shorts (double-clic).
 cd /d "%~dp0"
 echo Recuperation des modifications...
 git pull
@@ -9,8 +9,12 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo Copie des fichiers dans ..\shorts\src\videos\bridge ...
-if not exist "..\shorts\src\videos\bridge" mkdir "..\shorts\src\videos\bridge"
-copy /Y "templates\bridge\*" "..\shorts\src\videos\bridge\" >nul
+for %%D in (bridge island) do (
+  echo Copie de templates\%%D vers ..\shorts\src\videos\%%D ...
+  if not exist "..\shorts\src\videos\%%D" mkdir "..\shorts\src\videos\%%D"
+  copy /Y "templates\%%D\*" "..\shorts\src\videos\%%D\" >nul
+)
+if not exist "..\shorts\public\case001" mkdir "..\shorts\public\case001"
+copy /Y "stories\case-001-island-ship\voice\voice.wav" "..\shorts\public\case001\voice.wav" >nul
 echo Termine. Relance "npm run dev" dans le dossier shorts pour voir le resultat.
 pause
