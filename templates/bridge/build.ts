@@ -280,8 +280,8 @@ const leafTex = (i: number) => ctex("leafHD" + i, 256, 128, (g, r) => {
     }
   }
 });
-const leafMat = (i: number) => lam("leafHD" + i, () => ({ map: leafTex(i) }));
-const barkMat = () => lam("barkHD", () => ({ color: "#8f5d3b" }));
+export const leafMat = (i: number) => lam("leafHD" + i, () => ({ map: leafTex(i) }));
+export const barkMat = () => lam("barkHD", () => ({ color: "#8f5d3b" }));
 const vegGeo = new Map<string, THREE.BufferGeometry>();
 const lobeGeo = (q: number) => {
   const k = "lobe" + q;

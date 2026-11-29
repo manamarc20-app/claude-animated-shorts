@@ -470,3 +470,11 @@ export const creakFx = (t: number, pts: V3[], out: Stage, size = 0.8) =>
     out.fx.push({ key: `creak${u}`, cw: 300, ch: 300, draw: (p) => fxCreak(p, u), x, y, z, w: size, h: size, rot: i * 0.6 - 0.6 });
   });
 export { FPS };
+
+/** shared helpers for other shorts (templates/island): character placement, contact shadows, blinks, light */
+export type CastWho = Who;
+export const castKit = {
+  person, blob, lidAt, viewOf, tier,
+  /** call once per frame before placing characters: sets the scene sun used by cards and blobs */
+  begin: (cam: CamInfo, light: "day" | "golden") => { LNAME = light; findSun(cam, SUN); },
+};
