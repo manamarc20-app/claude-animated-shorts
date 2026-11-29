@@ -24,6 +24,14 @@ Structure fixe, reconnaissable d'un Short à l'autre :
 - Ne réutilise pas les formules d'autres chaînes : « Why It Sucks to Be... », « Every X Explained », « Can You Survive... ».
 - Ne reprends jamais le titre exact d'une autre chaîne, même si on raconte la même histoire vraie. Regarde comment elle l'a racontée, puis écris un script différent.
 
+## 2a. Règles du hook (les 3 premières secondes décident de tout)
+
+- La vidéo commence directement sur l'image la plus étrange de l'histoire. Pas d'intro, pas de titre, pas de « Did you know ».
+- La phrase du hook fait 9 à 14 mots, montre une action étrange et cache la raison.
+- L'image et la voix démarrent ensemble à la frame 0. Le Témoin réagit dès le hook (choc ou doute).
+- On écrit 5 hooks de types différents pour chaque histoire (action étrange, affirmation choc, question, contraste, chiffre), et on garde le plus visuel.
+- Après publication, on regarde la rétention à 3 secondes. Si elle est faible, on change le type de hook au Short suivant.
+
 ## 2b. Structure de script éprouvée
 
 Structure utilisée par les Shorts d'histoires vraies animées qui marchent le mieux dans ce format (environ 60 s, 220 mots) :
