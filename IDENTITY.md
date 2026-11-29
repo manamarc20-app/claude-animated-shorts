@@ -87,6 +87,7 @@ Règles d'usage :
 
 ## 5. Voix et son
 
+- **Voix choisie** : Kokoro (gratuit, local), mélange 60 % `am_onyx` + 40 % `bm_fable`, vitesse 0,95. Réglage exact dans `stories/case-001-island-ship/voice/make_voice.py`. Ne jamais utiliser une voix Kokoro seule, par défaut.
 - Une seule voix, la même sur tous les Shorts, ton pince-sans-rire constant. **Pas la voix de synthèse par défaut** des générateurs de Shorts : c'est un signal de contenu produit en masse. Options à trancher : ta propre voix en anglais, une voix de synthèse retravaillée et licenciée, ou un comédien vocal.
 - Un bruit de crayon et un petit « clic » de carnet pour le beat final, identiques à chaque épisode.
 - Musique : originale ou sous licence claire, jamais un morceau reconnaissable.
@@ -121,6 +122,5 @@ YouTube peut refuser la monétisation d'une chaîne dont les vidéos « ont l'ai
 ## 9. Décisions encore ouvertes
 
 - Nom de la chaîne et du personnage.
-- Voix off : la tienne, une voix retravaillée, ou un comédien.
 - Sous-titres : le skill d'origine n'en met pas. À tester en A/B sur quelques Shorts.
 - Durée finale : à décider après le test de la section 6.
