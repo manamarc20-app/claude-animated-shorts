@@ -8,6 +8,8 @@ Tout ce qui est marqué **[à valider]** est une proposition de départ. Je n'ai
 
 - **Niche** : histoires vraies absurdes, racontées sérieusement, avec un humour qui vient du fait lui-même.
 - **Règle d'or** : chaque histoire est vraie, vérifiable, et sa source est citée dans la description.
+- **Sujets éprouvés** : on choisit en priorité des histoires vraies qui ont déjà fait beaucoup de vues ailleurs (Shorts, vidéos, articles viraux). Un fait historique n'appartient à personne. Ce qui doit rester à nous : le script, les personnages, les plans, le titre et l'angle (le beat « Le carnet »).
+- **Sujets interdits** : rien sur Dieu, la religion, les textes ou figures religieuses. Aucun blasphème, aucune moquerie de croyance. En cas de doute sur une histoire, on la laisse de côté.
 - **Signature narrative** : à la fin de chaque Short, un beat fixe appelé **« Le carnet »** (voir section 3) qui donne la vraie cause de l'absurdité.
 - **Langue et public** : anglais, public US. Voix off en anglais, ton pince-sans-rire, toujours le même.
 
@@ -20,7 +22,21 @@ Structure fixe, reconnaissable d'un Short à l'autre :
 - Un seul emoji au maximum, ou aucun.
 - Numérotation continue (Case #001, #002...). Elle crée la série et donne une raison de revenir.
 - Ne réutilise pas les formules d'autres chaînes : « Why It Sucks to Be... », « Every X Explained », « Can You Survive... ».
-- Ne reprends pas les titres d'histoires déjà racontées par d'autres chaînes du même style. Avant d'écrire un script, cherche le titre sur YouTube.
+- Ne reprends jamais le titre exact d'une autre chaîne, même si on raconte la même histoire vraie. Regarde comment elle l'a racontée, puis écris un script différent.
+
+## 2b. Structure de script éprouvée
+
+Structure utilisée par les Shorts d'histoires vraies animées qui marchent le mieux dans ce format (environ 60 s, 220 mots) :
+
+1. **Hook (0 à 3 s, 9 à 14 mots)** : une action étrange, dont la raison est cachée.
+2. **Mise en place (3 à 12 s)** : qui, où, un chiffre exact, ce qui est en jeu.
+3. **Le moqueur (12 à 20 s)** : quelqu'un se moque du héros en une phrase sarcastique.
+4. **Le héros** : reste calme et n'explique rien.
+5. **Escalade (20 à 40 s)** : ça devient plus étrange trois fois, le moqueur est de plus en plus sûr de lui.
+6. **L'explication** : chez nous, c'est le beat « Le carnet » du Témoin (section 3), avec une analogie du quotidien.
+7. **Chute (10 dernières secondes)** : le truc se retourne contre le moqueur. La dernière phrase est la plus grosse révélation, sans morale après.
+
+Le Témoin réagit pendant le moqueur (doute) et pendant l'escalade (choc, regard caméra).
 
 ## 3. Le personnage récurrent : le Témoin
 
@@ -83,7 +99,7 @@ YouTube peut refuser la monétisation d'une chaîne dont les vidéos « ont l'ai
 4. L'orange de marque apparaît dans chaque plan.
 5. La première phrase est un fait précis et vérifiable, pas une formule générique.
 6. Deux sources minimum sont notées pour la description.
-7. Le titre suit la formule de la section 2, et l'histoire n'a pas déjà été racontée par une autre chaîne du même style.
+7. Le titre suit la formule de la section 2, il n'est pas copié d'une autre chaîne, et le sujet ne touche pas à la religion.
 8. Regarde ce Short et les 4 précédents d'affilée : s'ils sont interchangeables, change quelque chose avant de publier.
 9. Le dossier de travail (script, recherches, sources, fichiers de projet) est archivé. Il sert de preuve si YouTube demande des explications.
 
