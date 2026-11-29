@@ -27,7 +27,9 @@ Structure fixe, reconnaissable d'un Short à l'autre :
 Un seul petit personnage, présent dans **chaque** histoire, qui observe en silence et réagit aux absurdités. Il ne parle jamais. La voix off parle pour lui.
 
 - **Rôle** : spectateur impuissant dans le coin du cadre, au premier ou au second plan. Il réagit avec ses yeux et sa posture, jamais avec du texte à l'écran.
-- **Silhouette** **[à valider]** : plus petit que les autres personnages (environ 3 têtes de haut contre 3,5 pour les adultes), gilet orange de chantier, casquette plate, petit carnet jaune qui ne le quitte pas.
+- **Silhouette** (validée) : plus petit que les autres personnages (environ 3 têtes de haut), gilet orange de chantier à bandes réfléchissantes, casquette plate grise, petit carnet jaune qui ne le quitte pas.
+- **Signature physique** (validée, option C) : il est le seul du casting à avoir de grands yeux ronds et blancs, une tête ronde et des lunettes rondes. Aucun autre personnage ne doit recevoir ces traits.
+- **Orange réservé** : aucun autre personnage ne porte d'orange.
 - **Réactions obligatoires** (cartes de visage à ajouter dans `toon.ts`) : yeux plissés (doute), yeux ronds (choc), regard de côté vers la caméra (« vous voyez ça aussi ? »), soupir, il note quelque chose dans son carnet.
 - **Règle de placement** : il apparaît dans au moins 3 plans par Short, jamais au centre du cadre pendant l'action principale. Il est l'oeil du spectateur, pas le héros.
 - **Changement de costume interdit** : même gilet, même carnet, quelle que soit l'époque de l'histoire. C'est ce qui le rend reconnaissable. Le décor change, lui non.

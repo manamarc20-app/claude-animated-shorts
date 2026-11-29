@@ -58,7 +58,8 @@ export const KID: Outfit = { jacket: "#2f8f86", // brand: orange is reserved for
  pants: "#3b5b9a", boots: "#f4f1ea", hat: "cap", cap: "#e2453c", build: "kid" };
 /** The channel's recurring silent Witness (IDENTITY.md section 3): orange work vest, flat cap, yellow notebook.
  *  Same costume in every Short, whatever the period of the story. Slightly shorter than adults (~3 head-heights). */
-export const WITNESS: Outfit = { jacket: "#e8692a", pants: "#2b3a55", boots: "#3a2a22", hat: "cap", cap: "#4a4f5c", buttons: "#f4e9d2", build: "witness" };
+export const WITNESS: Outfit = { jacket: "#e8692a", pants: "#2b3a55", boots: "#3a2a22", hat: "cap", cap: "#4a4f5c", buttons: "#f4e9d2", build: "witness",
+  orbEyes: true, roundHead: true, glasses: "#1b1f2a" }; // signature C: only he has white round eyes, a round head and glasses
 export const PARENT: Outfit = { jacket: "#7b5ac9", pants: "#3b3f52", boots: "#5a3b2a", hat: "hair", hair: "#5a3b2a" };
 export const SKINS = [SKIN, "#f5c9a0", "#ecd0b6", "#c99067"];
 
