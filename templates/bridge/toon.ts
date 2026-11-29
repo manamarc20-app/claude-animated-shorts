@@ -18,6 +18,8 @@ export type Outfit = {
   jacket: string; pants: string; boots: string; hat?: string | null; belt?: string | null; buttons?: string; rifle?: boolean;
   sash?: string; sword?: boolean; moustache?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
   build?: Build;
+  /** Witness-only signature features (nobody else in the cast uses them) */
+  orbEyes?: boolean; glasses?: string; pencil?: boolean; roundHead?: boolean;
 };
 type P2 = [number, number];
 
@@ -52,7 +54,8 @@ const curve = (a: P2, k: P2, b: P2, n = 10): P2[] => {
 
 export const RIFLEMAN: Outfit = { jacket: "#357650", pants: "#3d4440", boots: INK, hat: "shako", belt: "#f1efe6", buttons: "#d9dde0", rifle: true };
 export const OFFICER: Outfit = { ...RIFLEMAN, hat: "shako_tall", buttons: "#e8c45a", sash: "#c0353a", sword: true, moustache: "#4a3020", rifle: false, belt: null, build: "stout" };
-export const KID: Outfit = { jacket: "#f08a2c", pants: "#3b5b9a", boots: "#f4f1ea", hat: "cap", cap: "#e2453c", build: "kid" };
+export const KID: Outfit = { jacket: "#2f8f86", // brand: orange is reserved for the Witness
+ pants: "#3b5b9a", boots: "#f4f1ea", hat: "cap", cap: "#e2453c", build: "kid" };
 /** The channel's recurring silent Witness (IDENTITY.md section 3): orange work vest, flat cap, yellow notebook.
  *  Same costume in every Short, whatever the period of the story. Slightly shorter than adults (~3 head-heights). */
 export const WITNESS: Outfit = { jacket: "#e8692a", pants: "#2b3a55", boots: "#3a2a22", hat: "cap", cap: "#4a4f5c", buttons: "#f4e9d2", build: "witness" };
@@ -312,18 +315,36 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) =
 
 /** face v2 (front / 3-4). u = 1 % of the head path width W. Eyes 26u apart on the centre line, brows 20u up, mouth 20u
  *  down, everything slid toward the facing side. No blush, no catchlights. */
+type Sig = { orb?: boolean; glasses?: string };
+const ORBABLE = new Set<EyeK>(["dot", "small", "lid", "slit"]);
+/** Witness eyes: big white orbs whose pupils travel far (he is the viewer's eye); "lid"/"slit" keep a heavy upper lid. */
+const orbEye = (p: Pen, kind: EyeK, x: number, ey: number, u: number, look: number, skin: string) => {
+  const r = 12 * u, px = x + look * 5 * u;
+  p.ell(x, ey, r, r * 1.08, WHITE, 2.4 * u);
+  p.ell(px, ey + 1.5 * u, (kind === "small" ? 3.2 : 4.2) * u, (kind === "small" ? 3.6 : 4.8) * u, INK, 0);
+  const cover = kind === "lid" ? 0.42 : kind === "slit" ? 0.62 : 0;
+  if (cover) {
+    const yc = ey - r * 1.08 + 2 * r * 1.08 * cover;
+    p.clip(ellPts(x, ey, r, r * 1.08), () => p.poly([[x - r - u, ey - r * 1.2], [x + r + u, ey - r * 1.2], [x + r + u, yc], [x - r - u, yc]], skin, 0));
+    p.stroke([[x - r * 0.98, yc], [x + r * 0.98, yc]], 2.6 * u);
+    p.ell(x, ey, r, r * 1.08, null, 2.4 * u);
+  }
+};
 const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing: number, look: number, lid: number, brim: boolean,
-  skin: string, moustache?: string, stout = false) => {
+  skin: string, moustache?: string, stout = false, sig: Sig = {}) => {
   const u = W / 100, F = FACE[expr], fx = cx + 7 * u * facing;
   const ex = (F.eye[0] === "shock" ? 12 : 13) * u, ey = cy;
   for (const side of [-1, 1]) {
     const x = fx + side * ex;
     const kind = eyeKind(F.eye[(facing ? side === facing : side > 0) ? 1 : 0], lid);
-    eye(p, kind, x, ey, u, side, look, skin);
+    if (sig.orb && ORBABLE.has(kind)) orbEye(p, kind, x, ey, u, look, skin);
+    else eye(p, kind, x, ey, u, side, look, skin);
+    if (sig.glasses) p.ell(x, ey, 15.5 * u, 15.5 * u, null, 2.2 * u);
     const [dI, dO] = F.brow, by = ey - (brim ? 17 : 20) * u;
     if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
     else taper(p, [x - side * 8.5 * u, by + dI * u], [x + side * 8.5 * u, by + dO * u], 5 * u, 2.5 * u);
   }
+  if (sig.glasses) { p.stroke([[fx - ex + 15.5 * u, ey - 2 * u], [fx + ex - 15.5 * u, ey - 2 * u]], 2.2 * u); for (const s of [-1, 1]) p.stroke([[fx + s * (ex + 15.5 * u), ey - 2 * u], [fx + s * (ex + 27 * u), ey - 5 * u]], 2 * u); }
   const mx = cx + 8 * u * facing, my = cy + 20 * u;
   mouth(p, F.mouth, mx, my, u);
   if (moustache) for (const s of [-1, 1])
@@ -456,7 +477,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
     light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
-  const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
+  const H0 = headBlob(seed, Bd.a, facing);
+  const H: Blob = o.roundHead ? { ...H0, b: H0.a * 0.84, nTop: 2.15, nBot: 2.05, egg: 0.02, asym: H0.asym * 0.5, rot: H0.rot * 0.5 } : H0;
+  const W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
   // body bob 5 % (march) / 3 % (stroll) of the height, lowest at contact (phase 0 and 0.5)
   const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : 0;
@@ -621,7 +644,14 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
-  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
+  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", { orb: o.orbEyes, glasses: o.glasses });
+  if (o.pencil) { // yellow pencil tucked behind the ear, the Witness' second signature
+    const s = facing ? -facing : 1, px = 300 + s * 0.98 * H.a, py = hc - 0.05 * HH;
+    const R = (q: P2[]) => rotPts(q, rad(-28 * s), px, py);
+    p.poly(R([[px - 4 * u, py - 26 * u], [px + 4 * u, py - 26 * u], [px + 4 * u, py + 14 * u], [px - 4 * u, py + 14 * u]]), "#f2c230", 1.8 * u);
+    p.poly(R([[px - 4 * u, py + 14 * u], [px + 4 * u, py + 14 * u], [px, py + 24 * u]]), "#f1d3a6", 1.8 * u);
+    p.poly(R([[px - 4 * u, py - 26 * u], [px + 4 * u, py - 26 * u], [px + 4 * u, py - 31 * u], [px - 4 * u, py - 31 * u]]), "#e8869a", 1.6 * u);
+  }
   p.rot = null;
 };
 
